@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro de Asistencia | HEARTS</title>
+    <!-- Importando tipografías elegantes de Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #f4f4f5;
+            --card-bg: #ffffff;
+            --text-main: #2c3e50;
+            --text-light: #7f8c8d;
+            --accent-color: #1a1a1a;
+            --border-color: #e0e0e0;
+        }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .form-container {
+            background-color: var(--card-bg);
+            padding: 40px 35px;
+            border-radius: 4px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            width: 100%;
+            max-width: 420px;
+            border-top: 4px solid var(--accent-color);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .header h1 {
+            font-family: 'Playfair Display', serif;
+            margin: 0;
+            font-size: 32px;
+            color: var(--accent-color);
+            letter-spacing: 1px;
+        }
+
+        .header p {
+            color: var(--text-light);
+            font-size: 14px;
+            margin-top: 8px;
+            font-weight: 300;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text-main);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .optional-tag {
+            font-size: 10px;
+            color: var(--text-light);
+            font-weight: 400;
+            text-transform: none;
+            letter-spacing: 0;
+        }
+
+        /* Se agregó input[type="number"] para mantener el estilo en la edad */
+        input[type="text"],
+        input[type="tel"],
+        input[type="date"],
+        input[type="number"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 10px 0;
+            border: none;
+            border-bottom: 1px solid var(--border-color);
+            background-color: transparent;
+            color: var(--text-main);
+            font-size: 15px;
+            font-family: 'Lato', sans-serif;
+            box-sizing: border-box;
+            transition: border-color 0.3s ease;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-bottom: 1px solid var(--accent-color);
+        }
+
+        /* Ocultar las flechitas por defecto del campo de número para que se vea más limpio */
+        input[type="number"]::-webkit-inner-spin-button,
+        input[type="number"]::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        input[type="number"] {
+            -moz-appearance: textfield;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 40px;
+        }
+
+        button {
+            width: 100%;
+            padding: 16px;
+            background-color: var(--accent-color);
+            color: #ffffff;
+            border: none;
+            border-radius: 3px;
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.1s ease;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background-color: #333333;
+        }
+
+        button:active {
+            transform: translateY(1px);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="form-container">
+        <div class="header">
+            <h1>HEARTS</h1>
+            <p>Registro de Asistencia</p>
+        </div>
+
+        <form id="attendanceForm" action="https://formspree.io/f/mykrwjpz" method="POST">
+            <div class="form-group">
+                <label for="nombre">Nombre y Apellido *</label>
+                <input type="text" id="nombre" name="nombre" required>
+            </div>
+
+            <!-- Nuevo campo de Edad -->
+            <div class="form-group">
+                <label for="edad">Edad <span class="optional-tag">(Opcional)</span></label>
+                <input type="number" id="edad" name="edad" min="10" max="99" placeholder="Ej. 18">
+            </div>
+
+            <div class="form-group">
+                <label for="primeraVez">¿Es tu primera vez con nosotros? *</label>
+                <select id="primeraVez" name="primeraVez" required>
+                    <option value="" disabled selected>Seleccione una opción</option>
+                    <option value="si">Sí, es mi primera vez</option>
+                    <option value="no">No, asisto regularmente</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="telefono">Teléfono <span class="optional-tag">(Opcional)</span></label>
+                <input type="tel" id="telefono" name="telefono">
+            </div>
+
+            <div class="form-group">
+                <label for="colegio">Institución Educativa <span class="optional-tag">(Opcional)</span></label>
+                <input type="text" id="colegio" name="colegio">
+            </div>
+
+            <div class="form-group">
+                <label for="oracion">Motivo de Oración <span class="optional-tag">(Opcional)</span></label>
+                <textarea id="oracion" name="oracion" rows="1"></textarea>
+            </div>
+
+            <button type="submit">Registrar Asistencia</button>
+        </form>
+    </div>
+
+    <script>
+        document.getElementById('attendanceForm').addEventListener('submit', async function(e) {
+            e.preventDefault(); 
+            
+            const form = e.target;
+            const data = new FormData(form);
+            const button = form.querySelector('button');
+            
+            // Cambia el texto del botón mientras envía
+            button.innerText = 'Enviando...';
+            button.disabled = true;
+            
+            try {
+                const response = await fetch(form.action, {
+                    method: form.method,
+                    body: data,
+                    headers: {
+                        'Accept': 'application/json'
+                    }
+                });
+                
+                if (response.ok) {
+                    alert("Asistencia registrada correctamente. Bienvenido.");
+                    form.reset(); // Limpia el formulario para la siguiente persona
+                } else {
+                    alert("Hubo un error al registrar. Por favor, intenta de nuevo.");
+                }
+            } catch (error) {
+                alert("Error de conexión. Revisa el internet de tu celular.");
+            } finally {
+                // Restaura el botón
+                button.innerText = 'Registrar Asistencia';
+                button.disabled = false;
+            }
+        });
+    </script>
+
+</body>
+</html>
